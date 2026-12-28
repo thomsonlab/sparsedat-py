@@ -909,7 +909,7 @@ class Sparse_Data_Table:
                         function(self._row_data[start_index:end_index])
 
             start_index = self._row_start_indices[-1]
-            end_index = len(self._row_data) - 1
+            end_index = len(self._row_data)
 
             num_entries = end_index - start_index
 
@@ -1709,11 +1709,7 @@ class Sparse_Data_Table:
 
         for row_index in range(self._num_rows):
 
-            # In case we're at the end, we fill up the rest with a pointer
-            # to the last element
-            if entry_index >= self._num_entries:
-                entry_index = self._num_entries - 1
-
+            # Trailing empty rows start just past the last stored entry.
             row_start_indices.append(entry_index)
 
             if row_index not in row_column_value_map:
@@ -1741,11 +1737,7 @@ class Sparse_Data_Table:
 
         for column_index in range(self._num_columns):
 
-            # In case we're at the end, we fill up the rest with a pointer
-            # to the last element
-            if entry_index >= self._num_entries:
-                entry_index = self._num_entries - 1
-
+            # Use the same exclusive end offset for trailing empty columns.
             column_start_indices.append(entry_index)
 
             if column_index not in column_row_value_map:
